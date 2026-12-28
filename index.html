@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朝の記録</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f7f5f0; color: #333; padding: 12px 14px 20px; }
+  h1 { font-size: 17px; font-weight: 600; text-align: center; margin: 4px 0 2px; }
+  .sub { font-size: 12px; color: #888; text-align: center; margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q-label { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .q-label span { font-weight: 400; color: #888; font-size: 12px; }
+  .opts { display: grid; gap: 6px; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g5 { grid-template-columns: repeat(5, 1fr); }
+  .g6 { grid-template-columns: repeat(6, 1fr); }
+  .opts input { position: absolute; opacity: 0; pointer-events: none; }
+  .opts label { display: block; text-align: center; border: 1.5px solid #cfc9bd; background: #fff; border-radius: 10px; padding: 11px 0; font-size: 15px; color: #333; cursor: pointer; }
+  .opts input:checked + label { background: #708c70; border-color: #708c70; color: #fff; font-weight: 700; }
+  #submit { width: 100%; padding: 15px 0; font-size: 16px; font-weight: 700; border: none; border-radius: 12px; background: #708c70; color: #fff; margin-top: 4px; }
+</style>
+</head>
+<body>
+<form action="https://formsubmit.co/masahiro-hita@muse.ai" method="POST">
+  <input type="hidden" name="_subject" value="朝の記録">
+  <input type="hidden" name="_template" value="basic">
+  <input type="hidden" name="_captcha" value="false">
+  <h1>朝の記録</h1>
+  <p class="sub">タップするだけです。全5問。</p>
+
+  <div class="q">
+    <div class="q-label">昨夜寝た時刻</div>
+    <div class="opts g4">
+      <span><input type="radio" name="昨夜寝た時刻" id="b1" value="22:00" required><label for="b1">22:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b2" value="22:30"><label for="b2">22:30</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b3" value="23:00"><label for="b3">23:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b4" value="23:30"><label for="b4">23:30</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b5" value="0:00"><label for="b5">0:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b6" value="0:30"><label for="b6">0:30</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b7" value="1:00"><label for="b7">1:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b8" value="1:30"><label for="b8">1:30</label></span>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">今朝起きた時刻</div>
+    <div class="opts g4">
+      <span><input type="radio" name="今朝起きた時刻" id="w1" value="4:30" required><label for="w1">4:30</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w2" value="5:00"><label for="w2">5:00</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w3" value="5:30"><label for="w3">5:30</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w4" value="6:00"><label for="w4">6:00</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w5" value="6:30"><label for="w5">6:30</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w6" value="7:00"><label for="w6">7:00</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w7" value="7:30"><label for="w7">7:30</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w8" value="8:00"><label for="w8">8:00</label></span>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">夜中に目が覚めた</div>
+    <div class="opts g3">
+      <span><input type="radio" name="夜中に目が覚めた" id="a1" value="0回" required><label for="a1">0回</label></span>
+      <span><input type="radio" name="夜中に目が覚めた" id="a2" value="1回"><label for="a2">1回</label></span>
+      <span><input type="radio" name="夜中に目が覚めた" id="a3" value="2回以上"><label for="a3">2回以上</label></span>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">今の気分と元気 <span>（5がふつう）</span></div>
+    <div class="opts g6">
+      <span><input type="radio" name="今の気分と元気" id="m0" value="0" required><label for="m0">0</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m1" value="1"><label for="m1">1</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m2" value="2"><label for="m2">2</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m3" value="3"><label for="m3">3</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m4" value="4"><label for="m4">4</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m5" value="5"><label for="m5">5</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m6" value="6"><label for="m6">6</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m7" value="7"><label for="m7">7</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m8" value="8"><label for="m8">8</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m9" value="9"><label for="m9">9</label></span>
+      <span><input type="radio" name="今の気分と元気" id="m10" value="10"><label for="m10">10</label></span>
+    </div>
+  </div>
+
+  <div class="q">
+    <div class="q-label">昨夜のリチウム</div>
+    <div class="opts g5">
+      <span><input type="radio" name="昨夜のリチウム" id="l0" value="0錠" required><label for="l0">0錠</label></span>
+      <span><input type="radio" name="昨夜のリチウム" id="l1" value="1錠"><label for="l1">1錠</label></span>
+      <span><input type="radio" name="昨夜のリチウム" id="l2" value="2錠"><label for="l2">2錠</label></span>
+      <span><input type="radio" name="昨夜のリチウム" id="l3" value="3錠"><label for="l3">3錠</label></span>
+      <span><input type="radio" name="昨夜のリチウム" id="l4" value="4錠"><label for="l4">4錠</label></span>
+    </div>
+  </div>
+
+  <button id="submit" type="submit">送信する</button>
+</form>
+</body>
+</html>
