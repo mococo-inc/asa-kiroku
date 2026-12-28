@@ -6,7 +6,7 @@
 <title>朝の記録</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f7f5f0; color: #333; padding: 12px 14px 20px; }
+  body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f7f5f0; color: #333; padding: 12px 14px 130px; }
   h1 { font-size: 17px; font-weight: 600; text-align: center; margin: 4px 0 2px; }
   .sub { font-size: 12px; color: #888; text-align: center; margin-bottom: 12px; }
   .q { margin-bottom: 14px; }
@@ -21,13 +21,15 @@
   .opts label { display: block; text-align: center; border: 1.5px solid #cfc9bd; background: #fff; border-radius: 10px; padding: 11px 0; font-size: 15px; color: #333; cursor: pointer; }
   .opts input:checked + label { background: #708c70; border-color: #708c70; color: #fff; font-weight: 700; }
   #submit { width: 100%; padding: 15px 0; font-size: 16px; font-weight: 700; border: none; border-radius: 12px; background: #708c70; color: #fff; margin-top: 4px; }
+  #submit:disabled { background: #9db29d; }
 </style>
 </head>
 <body>
-<form action="https://formsubmit.co/masahiro-hita@muse.ai" method="POST">
+<form action="https://formsubmit.co/masahiro-hita@muse.ai" method="POST" onsubmit="var b=document.getElementById('submit');b.disabled=true;b.textContent='送信中…';return true;">
   <input type="hidden" name="_subject" value="朝の記録">
   <input type="hidden" name="_template" value="basic">
   <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://asa-kiroku.netlify.app/thanks.html">
   <h1>朝の記録</h1>
   <p class="sub">タップするだけです。全5問。</p>
 
