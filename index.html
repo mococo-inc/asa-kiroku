@@ -22,10 +22,13 @@
   .opts input:checked + label { background: #708c70; border-color: #708c70; color: #fff; font-weight: 700; }
   #submit { width: 100%; padding: 15px 0; font-size: 16px; font-weight: 700; border: none; border-radius: 12px; background: #708c70; color: #fff; margin-top: 4px; }
   #submit:disabled { background: #9db29d; }
+  .q.missing .q-label { color: #b3261e; }
+  .q.missing .opts label { border-color: #b3261e; }
+  #msg { display: none; color: #b3261e; font-size: 14px; font-weight: 700; text-align: center; margin: 10px 0 4px; }
 </style>
 </head>
 <body>
-<form action="https://formsubmit.co/masahiro-hita@muse.ai" method="POST" onsubmit="var b=document.getElementById('submit');b.disabled=true;b.textContent='送信中…';return true;">
+<form id="f" novalidate action="https://formsubmit.co/masahiro-hita@muse.ai" method="POST">
   <input type="hidden" name="_subject" value="朝の記録">
   <input type="hidden" name="_template" value="basic">
   <input type="hidden" name="_captcha" value="false">
@@ -36,7 +39,9 @@
   <div class="q">
     <div class="q-label">昨夜寝た時刻</div>
     <div class="opts g4">
-      <span><input type="radio" name="昨夜寝た時刻" id="b1" value="22:00" required><label for="b1">22:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b0a" value="21:00" required><label for="b0a">21:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b0b" value="21:30"><label for="b0b">21:30</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b1" value="22:00"><label for="b1">22:00</label></span>
       <span><input type="radio" name="昨夜寝た時刻" id="b2" value="22:30"><label for="b2">22:30</label></span>
       <span><input type="radio" name="昨夜寝た時刻" id="b3" value="23:00"><label for="b3">23:00</label></span>
       <span><input type="radio" name="昨夜寝た時刻" id="b4" value="23:30"><label for="b4">23:30</label></span>
@@ -44,13 +49,21 @@
       <span><input type="radio" name="昨夜寝た時刻" id="b6" value="0:30"><label for="b6">0:30</label></span>
       <span><input type="radio" name="昨夜寝た時刻" id="b7" value="1:00"><label for="b7">1:00</label></span>
       <span><input type="radio" name="昨夜寝た時刻" id="b8" value="1:30"><label for="b8">1:30</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b9" value="2:00"><label for="b9">2:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b10" value="3:00"><label for="b10">3:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b11" value="4:00"><label for="b11">4:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b12" value="5:00"><label for="b12">5:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b13" value="6:00"><label for="b13">6:00</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b13b" value="6:30"><label for="b13b">6:30</label></span>
+      <span><input type="radio" name="昨夜寝た時刻" id="b14" value="7:00以降"><label for="b14">7:00以降</label></span>
     </div>
   </div>
 
   <div class="q">
     <div class="q-label">今朝起きた時刻</div>
     <div class="opts g4">
-      <span><input type="radio" name="今朝起きた時刻" id="w1" value="4:30" required><label for="w1">4:30</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w0" value="4:00以前" required><label for="w0">4:00以前</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w1" value="4:30"><label for="w1">4:30</label></span>
       <span><input type="radio" name="今朝起きた時刻" id="w2" value="5:00"><label for="w2">5:00</label></span>
       <span><input type="radio" name="今朝起きた時刻" id="w3" value="5:30"><label for="w3">5:30</label></span>
       <span><input type="radio" name="今朝起きた時刻" id="w4" value="6:00"><label for="w4">6:00</label></span>
@@ -58,6 +71,12 @@
       <span><input type="radio" name="今朝起きた時刻" id="w6" value="7:00"><label for="w6">7:00</label></span>
       <span><input type="radio" name="今朝起きた時刻" id="w7" value="7:30"><label for="w7">7:30</label></span>
       <span><input type="radio" name="今朝起きた時刻" id="w8" value="8:00"><label for="w8">8:00</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w9" value="8:30"><label for="w9">8:30</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w10" value="9:00"><label for="w10">9:00</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w11" value="9:30"><label for="w11">9:30</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w12" value="10:00"><label for="w12">10:00</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w13" value="11:00"><label for="w13">11:00</label></span>
+      <span><input type="radio" name="今朝起きた時刻" id="w14" value="12:00以降"><label for="w14">12:00以降</label></span>
     </div>
   </div>
 
@@ -98,7 +117,35 @@
     </div>
   </div>
 
+  <p id="msg">まだ選んでいない質問があります。赤いところを選んでください。</p>
   <button id="submit" type="submit">送信する</button>
 </form>
+<script>
+document.getElementById('f').addEventListener('submit', function(e) {
+  var names = ['昨夜寝た時刻','今朝起きた時刻','夜中に目が覚めた','今の気分と元気','昨夜のリチウム'];
+  var first = null;
+  names.forEach(function(n) {
+    var picked = document.querySelector('input[name="' + n + '"]:checked');
+    var q = document.querySelector('input[name="' + n + '"]').closest('.q');
+    q.classList.toggle('missing', !picked);
+    if (!picked && !first) first = q;
+  });
+  if (first) {
+    e.preventDefault();
+    document.getElementById('msg').style.display = 'block';
+    first.scrollIntoView({behavior: 'smooth', block: 'center'});
+    return;
+  }
+  var b = document.getElementById('submit');
+  b.disabled = true;
+  b.textContent = '送信中…';
+});
+document.querySelectorAll('input[type=radio]').forEach(function(r) {
+  r.addEventListener('change', function() {
+    r.closest('.q').classList.remove('missing');
+    if (!document.querySelector('.q.missing')) document.getElementById('msg').style.display = 'none';
+  });
+});
+</script>
 </body>
 </html>
