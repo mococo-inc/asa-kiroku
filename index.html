@@ -25,6 +25,10 @@
   .q.missing .q-label { color: #b3261e; }
   .q.missing .opts label { border-color: #b3261e; }
   #msg { display: none; color: #b3261e; font-size: 14px; font-weight: 700; text-align: center; margin: 10px 0 4px; }
+  #fail { display: none; color: #b3261e; font-size: 15px; font-weight: 700; text-align: center; margin: 12px 0 4px; line-height: 1.6; }
+  #done { display: none; text-align: center; padding: 60px 10px 40px; }
+  #done .big { font-size: 22px; font-weight: 700; color: #3f5a3f; margin-bottom: 12px; }
+  #done .small { font-size: 14px; color: #666; line-height: 1.7; }
 </style>
 </head>
 <body>
@@ -118,27 +122,59 @@
   </div>
 
   <p id="msg">まだ選んでいない質問があります。赤いところを選んでください。</p>
+  <p id="fail">送れませんでした。<br>もう一度「送信する」を押してください。</p>
   <button id="submit" type="submit">送信する</button>
 </form>
+<div id="done">
+  <p class="big">送信できました</p>
+  <p class="small">今日の記録を受け付けました。<br>ありがとうございました。</p>
+</div>
 <script>
 document.getElementById('f').addEventListener('submit', function(e) {
+  e.preventDefault();
   var names = ['昨夜寝た時刻','今朝起きた時刻','夜中に目が覚めた','今の気分と元気','昨夜のリチウム'];
   var first = null;
+  var data = { '_subject': '朝の記録', '_template': 'basic', '_captcha': 'false' };
   names.forEach(function(n) {
     var picked = document.querySelector('input[name="' + n + '"]:checked');
     var q = document.querySelector('input[name="' + n + '"]').closest('.q');
     q.classList.toggle('missing', !picked);
     if (!picked && !first) first = q;
+    if (picked) data[n] = picked.value;
   });
   if (first) {
-    e.preventDefault();
+    document.getElementById('fail').style.display = 'none';
     document.getElementById('msg').style.display = 'block';
     first.scrollIntoView({behavior: 'smooth', block: 'center'});
     return;
   }
+  document.getElementById('msg').style.display = 'none';
+  document.getElementById('fail').style.display = 'none';
   var b = document.getElementById('submit');
   b.disabled = true;
   b.textContent = '送信中…';
+  var ctrl = new AbortController();
+  var timer = setTimeout(function() { ctrl.abort(); }, 20000);
+  fetch('https://formsubmit.co/ajax/masahiro-hita@muse.ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data),
+    signal: ctrl.signal
+  }).then(function(res) {
+    clearTimeout(timer);
+    if (!res.ok) throw new Error('bad status');
+    return res.json();
+  }).then(function() {
+    document.getElementById('f').style.display = 'none';
+    document.getElementById('done').style.display = 'block';
+    window.scrollTo(0, 0);
+  }).catch(function() {
+    clearTimeout(timer);
+    b.disabled = false;
+    b.textContent = '送信する';
+    document.getElementById('fail').style.display = 'block';
+    document.getElementById('fail').scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
 });
 document.querySelectorAll('input[type=radio]').forEach(function(r) {
   r.addEventListener('change', function() {
