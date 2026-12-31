@@ -32,11 +32,8 @@
 </style>
 </head>
 <body>
-<form id="f" novalidate action="https://formsubmit.co/masahiro-hita@muse.ai" method="POST">
-  <input type="hidden" name="_subject" value="朝の記録">
-  <input type="hidden" name="_template" value="basic">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://asa-kiroku.netlify.app/thanks.html">
+<form id="f" name="asa-kiroku" novalidate action="/" method="POST" data-netlify="true">
+  <input type="hidden" name="form-name" value="asa-kiroku">
   <h1>朝の記録</h1>
   <p class="sub">タップするだけです。全5問。</p>
 
@@ -134,13 +131,14 @@ document.getElementById('f').addEventListener('submit', function(e) {
   e.preventDefault();
   var names = ['昨夜寝た時刻','今朝起きた時刻','夜中に目が覚めた','今の気分と元気','昨夜のリチウム'];
   var first = null;
-  var data = { '_subject': '朝の記録', '_template': 'basic', '_captcha': 'false' };
+  var data = new URLSearchParams();
+  data.append('form-name', 'asa-kiroku');
   names.forEach(function(n) {
     var picked = document.querySelector('input[name="' + n + '"]:checked');
     var q = document.querySelector('input[name="' + n + '"]').closest('.q');
     q.classList.toggle('missing', !picked);
     if (!picked && !first) first = q;
-    if (picked) data[n] = picked.value;
+    if (picked) data.append(n, picked.value);
   });
   if (first) {
     document.getElementById('fail').style.display = 'none';
@@ -155,15 +153,14 @@ document.getElementById('f').addEventListener('submit', function(e) {
   b.textContent = '送信中…';
   var ctrl = new AbortController();
   var timer = setTimeout(function() { ctrl.abort(); }, 20000);
-  fetch('https://formsubmit.co/ajax/masahiro-hita@muse.ai', {
+  fetch('/', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(data),
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: data.toString(),
     signal: ctrl.signal
   }).then(function(res) {
     clearTimeout(timer);
     if (!res.ok) throw new Error('bad status');
-    return res.json();
   }).then(function() {
     document.getElementById('f').style.display = 'none';
     document.getElementById('done').style.display = 'block';
